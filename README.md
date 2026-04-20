@@ -53,7 +53,7 @@ This script processes a raw WiBCI CSV file and produces a `.mat` file for Step 2
      - **Enter** → move to next segment
 
 4. **EEG Preprocessing:**
-   - Extracts 9 EEG channels (ch 6–8, 10–12, 14–16) and 2 EOG channels (ch 5, 9)
+   - Extracts 9 EEG channels (ch 6–8, 10–12, 14–16) and 2 EOG channels (ch 4, 5)
    - Applies low-pass + high-pass filtering via `filterStream`
    - Performs PCA-based EOG artifact correction
    - Applies a Laplacian spatial filter (weighted channel combination)
@@ -131,6 +131,11 @@ MRCP_EpochReviewerNew
 %   - Click "Mark Complete & Save"
 ```
 
+## Additional Utilities
+
+- `load_Caroline_Data.m` -- batch-load WiBCI CSV files from a selected folder and save matching `.mat` files with extracted EEG / EMG channels
+- `MRCP_Christine_Study.m` -- standalone reviewer for Christine's study using direct CSV loading, trigger-locked epochs, and a Cz-centred Laplacian MRCP view
+
 ## Project Structure
 
 ```
@@ -138,6 +143,8 @@ MRCP_Viewer/
 ├── README.md                    # This file
 ├── setup.m                      # Adds lib/ to MATLAB path
 ├── run_pipeline.m               # Runs Step 1 then Step 2 sequentially
+├── load_Caroline_Data.m         # CSV-to-MAT helper for Caroline data
+├── MRCP_Christine_Study.m       # Alternate CSV-based MRCP reviewer
 ├── STEP1.m                      # Step 1: EMG onset detection & EEG preprocessing
 ├── MRCP_EpochReviewerNew.m      # Step 2: Epoch review GUI
 ├── lib/

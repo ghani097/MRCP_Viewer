@@ -94,7 +94,7 @@ if ~restingFile
     end
 
     % ================== Step 4: Divide Triggers into Segments ===================
-    triggers_per_segment = 1;
+    triggers_per_segment = 7;
     num_triggers = length(trigger_indices);
     num_segments = ceil(num_triggers / triggers_per_segment);
 
@@ -126,7 +126,7 @@ if ~restingFile
 
         % Extract EMG and Trigger data for the window
         emg_window     = emg_normalized(window_start:window_end);
-        trigger_window = trigger_normalized(window_start:window_end); %#ok<NASGU> (kept for completeness)
+        trigger_window = trigger_normalized(window_start:window_end); %(kept for completeness)
         x_window       = window_start:window_end;                 % sample indices
         t_window       = (x_window - first_trig) / EMG.fs;        % time in seconds, 0 at first trigger
 
@@ -157,7 +157,7 @@ if ~restingFile
         % Initialize variables for this segment
         onsets = [];
         offsets = [];
-        state = 'onset'; %#ok<NASGU>
+        state = 'onset'; 
 
         % Display instructions
         fprintf('Segment %d Instructions:\n', seg);
@@ -224,7 +224,7 @@ end
 
 %% Extract EEG (9 ch), EOG (2 ch), and Trigger
 EEG_data = wibcidata.channelData(:, [6 7 8 10 11 12 14 15 16]);   % EEG
-EOG_data = wibcidata.channelData(:, [5 9]);                       % EOG
+EOG_data = wibcidata.channelData(:, [4 5]);                       % EOG
 TrigChan = wibcidata.channelData(:, 23);                          % Trigger
 
 EEG = filterStream(EEG_data, 250, 2, 1, 0.05, 1);
